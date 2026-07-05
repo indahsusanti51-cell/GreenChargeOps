@@ -1,0 +1,26 @@
+#' Menghitung KPI Operasional Stasiun
+#'
+#' Menghasilkan ringkasan Key Performance Indicators (KPI) yang dibutuhkan
+#' Operator Stasiun untuk membuat laporan operasional, meliputi tingkat
+#' pemanfaatan, total konsumsi energi, dan pendapatan.
+#'
+#' @param data Data frame transaksi pengisian untuk satu stasiun
+#'   (sebaiknya sudah difilter per stasiun & periode).
+#'
+#' @return List berisi tiga KPI utama: `pemanfaatan` (%),
+#'   `total_konsumsi` (kWh), dan `pendapatan` (Rp).
+#'
+#' @examples
+#' \dontrun{
+#' laporan_kpi(data_stasiun_a)
+#' }
+#'
+#' @export
+laporan_kpi <- function(data) {
+
+  list(
+    pemanfaatan     = round(mean(data$durasi_pakai / data$durasi_tersedia) * 100, 2),
+    total_konsumsi  = round(sum(data$energi_kwh), 2),
+    pendapatan      = sum(data$tarif * data$energi_kwh)
+  )
+}

@@ -1,0 +1,23 @@
+# Cek status Git
+system("git status")
+
+# Inisialisasi Git (jika belum)
+system("git init")
+
+# Tambahkan remote GitHub (jalankan sekali saja)
+system("git remote add origin https://github.com/RajaZaky/GreenChargeOps.git")
+
+# Kalau remote sudah ada dan ingin mengganti URL
+# system("git remote set-url origin https://github.com/RajaZaky/GreenChargeOps.git")
+
+# Tambahkan semua file
+system("git add .")
+
+# Commit
+system('git commit -m "Initial commit"')
+
+# Ubah branch menjadi main
+system("git branch -M main")
+
+# Push ke GitHub
+system("git push -u origin main")

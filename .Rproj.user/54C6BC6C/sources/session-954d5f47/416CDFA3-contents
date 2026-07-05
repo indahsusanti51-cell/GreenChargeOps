@@ -1,0 +1,30 @@
+#' Memprediksi Kebutuhan Energi Periode Berikutnya
+#'
+#' Menggunakan model ARIMA otomatis untuk memprediksi konsumsi energi
+#' harian pada periode mendatang, berdasarkan data historis stasiun.
+#'
+#' @param data Data frame transaksi (harus punya kolom `tanggal` dan `energi_kwh`).
+#' @param h Jumlah hari ke depan yang ingin diprediksi (default 30).
+#'
+#' @return Objek forecast dari paket `forecast`, berisi prediksi
+#'   dan interval kepercayaan.
+#'
+#' @examples
+#' \dontrun{
+#' hasil <- prediksi_energi(data_stasiun_a, h = 30)
+#' plot(hasil)
+#' }
+#'
+#' @export
+prediksi_energi <- function(data, h = 30) {
+
+  tren_harian <- data %>%
+    dplyr::group_by(tanggal) %>%
+    dplyr::summarise(total_energi = sum(energi_kwh), .groups = "drop")
+
+  ts_energi <- ts(tren_harian$total_energi, frequency = 7)
+  model     <- forecast::auto.arima(ts_energi)
+  hasil     <- forecast::forecast(model, h = h)
+
+  return(hasil)
+}

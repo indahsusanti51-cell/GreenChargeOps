@@ -1,0 +1,34 @@
+#' Memantau Penggunaan Energi per Stasiun
+#'
+#' Fungsi ini digunakan oleh Operator Stasiun untuk memantau total
+#' penggunaan energi dan rata-rata durasi pengisian pada setiap stasiun.
+#'
+#' @param data Data frame transaksi pengisian (harus punya kolom
+#'   `stasiun`, `energi_kwh`, `durasi_pakai`, `durasi_tersedia`).
+#'
+#' @return Data frame ringkasan berisi total energi, rata-rata durasi,
+#'   dan tingkat pemanfaatan charger per stasiun.
+#'
+#' @examples
+#' \dontrun{
+#' data <- read.csv("data/transaksi.csv")
+#' monitor_energi(data)
+#' }
+#'
+#' @export
+monitor_energi <- function(data) {
+
+  stopifnot(all(c("stasiun", "energi_kwh", "durasi_pakai", "durasi_tersedia") %in% names(data)))
+
+  hasil <- data %>%
+    dplyr::group_by(stasiun) %>%
+    dplyr::summarise(
+      total_energi_kwh   = sum(energi_kwh),
+      rata2_durasi_menit  = round(mean(durasi_pakai), 2),
+      tingkat_pemanfaatan = round(mean(durasi_pakai / durasi_tersedia) * 100, 2),
+      jumlah_transaksi    = dplyr::n(),
+      .groups = "drop"
+    )
+
+  return(hasil)
+}

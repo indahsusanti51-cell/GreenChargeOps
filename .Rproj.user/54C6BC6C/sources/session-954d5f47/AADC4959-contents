@@ -1,0 +1,28 @@
+#' Mengelola Tarif Pengisian Daya
+#'
+#' Fungsi ini memungkinkan Operator Stasiun mengubah tarif per kWh
+#' untuk satu atau beberapa stasiun tertentu.
+#'
+#' @param data Data frame transaksi pengisian.
+#' @param stasiun_target Nama stasiun yang tarifnya ingin diubah.
+#'   Jika NULL, tarif berlaku untuk semua stasiun.
+#' @param tarif_baru Nilai tarif baru per kWh (dalam Rupiah).
+#'
+#' @return Data frame dengan kolom `tarif` yang sudah diperbarui.
+#'
+#' @examples
+#' \dontrun{
+#' data <- kelola_tarif(data, stasiun_target = "Stasiun_A", tarif_baru = 3000)
+#' }
+#'
+#' @export
+kelola_tarif <- function(data, stasiun_target = NULL, tarif_baru) {
+
+  if (is.null(stasiun_target)) {
+    data$tarif <- tarif_baru
+  } else {
+    data$tarif[data$stasiun == stasiun_target] <- tarif_baru
+  }
+
+  return(data)
+}
