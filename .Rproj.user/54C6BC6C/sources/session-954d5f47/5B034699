@@ -3,7 +3,7 @@
     "path": "D:/Coding File/hhh/GreenChargeOps/git.R",
     "project_path": "git.R",
     "type": "r_source",
-    "hash": "14675527",
+    "hash": "0",
     "contents": "",
     "dirty": true,
     "created": 1783280431801.0,
@@ -12,7 +12,7 @@
     "properties": {
         "source_window_id": "",
         "Source": "Source",
-        "cursorPosition": "1,20",
+        "cursorPosition": "10,0",
         "scrollLine": "0"
     },
     "folds": "",
@@ -20,6 +20,7 @@
     "encoding": "UTF-8",
     "collab_server": "",
     "source_window": "",
-    "last_content_update": 1783280446553,
+    "last_content_update": 1783280545577,
     "read_only": false,
-    "read_only_alternatives
+    "read_only_alternatives": []
+}
