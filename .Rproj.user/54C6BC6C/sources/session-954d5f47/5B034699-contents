@@ -1,22 +1,26 @@
-# Cek status Git
-system("git status")
+# Pastikan berada di folder project
+getwd()
 
-# Inisialisasi Git (jika belum)
-system("git init")
+# Cek remote lama
+system("git remote -v")
 
-# Tambahkan remote GitHub (jalankan sekali saja)
+# Hapus remote origin lama (kalau ada)
+system("git remote remove origin")
+
+# Tambahkan remote baru
 system("git remote add origin https://github.com/indahsusanti51-cell/GreenChargeOps.git")
 
+# Pastikan remote sudah benar
+system("git remote -v")
 
-# Tambahkan semua file
+# Tambahkan semua perubahan
 system("git add .")
 
 # Commit
-system('git commit -m "Initial commit"')
+system('git commit -m "Update GreenChargeOps package"')
 
-# Ubah branch menjadi main
+# Pastikan branch bernama main
 system("git branch -M main")
 
 # Push ke GitHub
 system("git push -u origin main")
-
